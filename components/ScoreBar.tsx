@@ -16,7 +16,7 @@ export default function ScoreBar({ score, threshold, polarity }: Props) {
         <span className="text-sm font-medium text-slate-500">ציון סופי</span>
         <span
           className={cn(
-            "text-2xl font-bold tabular-nums",
+            "font-mono text-2xl font-bold tabular-nums",
             positive ? "text-emerald-600" : "text-rose-600",
           )}
         >

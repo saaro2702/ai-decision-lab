@@ -20,14 +20,14 @@ export default function VerdictSummary({ result, scenario }: Props) {
       <div className="grid grid-cols-[1fr_auto_1fr] items-stretch">
         <VerdictCell result={a} />
 
-        <div className="flex flex-col items-center justify-center gap-0.5 bg-gradient-to-b from-slate-50 to-slate-100 px-3 py-5 sm:px-5">
+        <div className="flex flex-col items-center justify-center gap-0.5 bg-slate-50 px-3 py-5 sm:px-5">
           <span className="text-lg" aria-hidden>
             ⚖️
           </span>
-          <span className="text-2xl font-extrabold tabular-nums text-slate-700 sm:text-3xl">
+          <span className="font-mono text-2xl font-bold tabular-nums text-ink sm:text-3xl">
             {gap}
           </span>
-          <span className="text-[10px] font-medium text-slate-500">
+          <span className="font-mono text-[10px] font-medium uppercase tracking-wide text-slate-500">
             נק׳ פער
           </span>
         </div>
@@ -58,7 +58,7 @@ function VerdictCell({ result }: { result: ModelResult }) {
       </span>
       <span
         className={cn(
-          "rounded-full px-3 py-1 text-xs font-bold sm:text-sm",
+          "rounded-md px-3 py-1 text-xs font-bold sm:text-sm",
           positive
             ? "bg-emerald-100 text-emerald-700"
             : "bg-rose-100 text-rose-700",
@@ -68,7 +68,7 @@ function VerdictCell({ result }: { result: ModelResult }) {
       </span>
       <span
         className={cn(
-          "text-3xl font-extrabold tabular-nums sm:text-4xl",
+          "font-mono text-3xl font-bold tabular-nums sm:text-4xl",
           positive ? "text-emerald-600" : "text-rose-600",
         )}
       >

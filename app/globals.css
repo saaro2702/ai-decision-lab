@@ -12,11 +12,15 @@
   }
 
   body {
-    @apply bg-slate-50 text-slate-800 antialiased;
-    background-image:
-      radial-gradient(60rem 60rem at 80% -10%, rgb(224 231 255 / 0.55), transparent 60%),
-      radial-gradient(50rem 50rem at 10% 0%, rgb(237 233 254 / 0.5), transparent 55%);
-    background-attachment: fixed;
+    @apply bg-surface text-slate-700 antialiased;
+  }
+
+  /* כותרות — מראה גרוטסק חד ואקדמי */
+  h1,
+  h2,
+  h3 {
+    @apply text-ink;
+    letter-spacing: -0.01em;
   }
 
   ::selection {
@@ -42,5 +46,12 @@
     html {
       scroll-behavior: auto;
     }
+  }
+}
+
+@layer components {
+  /* תווית-על (eyebrow) בסגנון מחקרי — מונוספייס, אותיות גדולות */
+  .eyebrow {
+    @apply font-mono text-xs font-medium uppercase tracking-[0.18em] text-brand-600;
   }
 }

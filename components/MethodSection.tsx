@@ -1,3 +1,5 @@
+import Eyebrow from "./Eyebrow";
+
 /** מקטע "איך עובד המודל" — שקיפות הנוסחה והבהרה שאין כאן ML אמיתי */
 export default function MethodSection() {
   const steps = [
@@ -21,7 +23,8 @@ export default function MethodSection() {
   return (
     <section id="method" className="scroll-mt-8">
       <div className="mb-8 text-center">
-        <h2 className="text-3xl font-bold tracking-tight text-slate-900">
+        <Eyebrow className="text-center">Methodology · שיטת החישוב</Eyebrow>
+        <h2 className="mt-2 text-3xl font-bold tracking-tight text-ink">
           איך עובד המודל?
         </h2>
         <p className="mx-auto mt-3 max-w-2xl text-slate-600">

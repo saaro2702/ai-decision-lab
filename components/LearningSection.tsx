@@ -1,3 +1,5 @@
+import Eyebrow from "./Eyebrow";
+
 /** מקטע "מה למדנו" — תוכן פדגוגי */
 export default function LearningSection() {
   const cards = [
@@ -26,7 +28,8 @@ export default function LearningSection() {
   return (
     <section id="learn" className="scroll-mt-8">
       <div className="mb-8 text-center">
-        <h2 className="text-3xl font-bold tracking-tight text-slate-900">
+        <Eyebrow className="text-center">Deep Dive · הבנת ההטיה</Eyebrow>
+        <h2 className="mt-2 text-3xl font-bold tracking-tight text-ink">
           מה למדנו?
         </h2>
         <p className="mx-auto mt-3 max-w-2xl text-slate-600">
@@ -54,9 +57,9 @@ export default function LearningSection() {
         ))}
       </div>
 
-      <div className="mt-6 rounded-2xl border border-brand-200 bg-gradient-to-bl from-brand-50 to-violet-50 p-6">
-        <h3 className="text-lg font-bold text-brand-900">הלקח המרכזי</h3>
-        <p className="mt-2 leading-relaxed text-brand-900/80">
+      <div className="mt-6 rounded-lg border-r-4 border-brand-500 bg-brand-50/60 p-6">
+        <h3 className="text-lg font-bold text-ink">הלקח המרכזי</h3>
+        <p className="mt-2 leading-relaxed text-slate-600">
           מודל AI אינו מספיק בפני עצמו. ארגונים צריכים לבדוק את ההחלטות, להשוות
           בין מקרים דומים, להבין אילו משתנים משפיעים על התוצאה, ולהפעיל בקרה
           אנושית — במיוחד בהחלטות רגישות שמשפיעות על חייהם של אנשים.

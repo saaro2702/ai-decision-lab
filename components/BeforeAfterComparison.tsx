@@ -16,14 +16,14 @@ export default function BeforeAfterComparison({ result }: Props) {
     <div className="animate-fade-up rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
       <div className="flex flex-col gap-6 md:flex-row md:items-center">
         {/* מחוון שיפור ההוגנות */}
-        <div className="flex flex-col items-center justify-center rounded-2xl bg-gradient-to-bl from-brand-600 to-violet-600 p-6 text-center text-white md:w-56">
-          <span className="text-sm font-medium text-brand-100">
+        <div className="flex flex-col items-center justify-center rounded-lg bg-ink p-6 text-center text-white md:w-56">
+          <span className="font-mono text-xs uppercase tracking-wide text-brand-300">
             צמצום פער ההטיה
           </span>
-          <span className="mt-1 text-5xl font-extrabold tabular-nums">
+          <span className="mt-1 font-mono text-5xl font-bold tabular-nums">
             {bias.gapReductionPercent}%
           </span>
-          <span className="mt-1 text-xs text-brand-100">
+          <span className="mt-1 text-xs text-slate-300">
             לאחר הפעלת המודל המתוקן
           </span>
         </div>

@@ -13,8 +13,8 @@ export default function DecisionBadge({ label, polarity, size = "md" }: Props) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full font-semibold ring-1",
-        size === "md" ? "px-3.5 py-1.5 text-sm" : "px-2.5 py-1 text-xs",
+        "inline-flex items-center gap-1.5 rounded-md font-semibold ring-1",
+        size === "md" ? "px-3 py-1.5 text-sm" : "px-2.5 py-1 text-xs",
         positive
           ? "bg-emerald-50 text-emerald-700 ring-emerald-200"
           : "bg-rose-50 text-rose-700 ring-rose-200",

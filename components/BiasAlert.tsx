@@ -17,7 +17,7 @@ export default function BiasAlert({ bias, proxyName }: Props) {
       className={cn(
         "animate-scale-in rounded-2xl border p-5 shadow-card",
         detected
-          ? "border-amber-300 bg-gradient-to-bl from-amber-50 to-orange-50"
+          ? "border-amber-300 bg-amber-50"
           : "border-emerald-200 bg-emerald-50",
       )}
     >
@@ -83,7 +83,7 @@ function Metric({
       <dt className="text-xs text-slate-500">{label}</dt>
       <dd
         className={cn(
-          "mt-0.5 text-lg font-bold tabular-nums",
+          "mt-0.5 font-mono text-lg font-bold tabular-nums",
           tone === "bad" ? "text-rose-600" : "text-emerald-600",
         )}
       >

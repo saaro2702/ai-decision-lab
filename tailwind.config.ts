@@ -9,8 +9,10 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ["var(--font-heebo)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       colors: {
+        // Indigo — "intersection of technology and academia"
         brand: {
           50: "#eef2ff",
           100: "#e0e7ff",
@@ -24,12 +26,31 @@ const config: Config = {
           900: "#312e81",
           950: "#1e1b4b",
         },
+        // Deep navy — institutional weight (primary buttons / headings)
+        ink: {
+          DEFAULT: "#0f172a",
+          soft: "#1e293b",
+        },
+        // academic surface
+        surface: "#f7f9fb",
       },
+      // "Soft and disciplined" — technical-square aesthetic, avoid heavy rounding
+      borderRadius: {
+        none: "0",
+        sm: "0.125rem",
+        DEFAULT: "0.25rem",
+        md: "0.375rem",
+        lg: "0.5rem",
+        xl: "0.625rem",
+        "2xl": "0.75rem",
+        "3xl": "1rem",
+        full: "9999px",
+      },
+      // Avoid heavy shadows — tonal layers + low-contrast outlines
       boxShadow: {
-        card: "0 1px 2px 0 rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.12)",
-        "card-hover":
-          "0 1px 2px 0 rgb(15 23 42 / 0.06), 0 18px 40px -16px rgb(79 70 229 / 0.28)",
-        glow: "0 0 0 1px rgb(99 102 241 / 0.15), 0 20px 60px -20px rgb(99 102 241 / 0.45)",
+        card: "0 1px 2px 0 rgb(15 23 42 / 0.04)",
+        "card-hover": "0 6px 20px -8px rgb(15 23 42 / 0.14)",
+        glow: "0 10px 40px -16px rgb(79 70 229 / 0.45)",
       },
       keyframes: {
         "fade-up": {
@@ -41,7 +62,7 @@ const config: Config = {
           "100%": { opacity: "1" },
         },
         "scale-in": {
-          "0%": { opacity: "0", transform: "scale(0.96)" },
+          "0%": { opacity: "0", transform: "scale(0.98)" },
           "100%": { opacity: "1", transform: "scale(1)" },
         },
         "bar-grow": {
@@ -50,7 +71,7 @@ const config: Config = {
         },
         "pulse-soft": {
           "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0.6" },
+          "50%": { opacity: "0.55" },
         },
       },
       animation: {

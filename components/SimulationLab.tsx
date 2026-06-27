@@ -6,6 +6,7 @@ import { runSimulation } from "@/lib/biasDetection";
 import { getAnonymousSessionId } from "@/lib/session";
 import type { ScenarioType, SimulationResult } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import Eyebrow from "./Eyebrow";
 import ScenarioSelector from "./ScenarioSelector";
 import ProfileCard from "./ProfileCard";
 import ResultCard from "./ResultCard";
@@ -110,8 +111,9 @@ export default function SimulationLab() {
       </div>
 
       <div className="mb-6 text-center">
-        <h2 className="text-3xl font-bold tracking-tight text-slate-900">
-          המעבדה
+        <Eyebrow className="text-center">Workspace · סביבת המעבדה</Eyebrow>
+        <h2 className="mt-2 text-3xl font-bold tracking-tight text-ink">
+          ניתוח פרופילים
         </h2>
         <p className="mx-auto mt-3 max-w-2xl text-slate-600">
           בחרו תרחיש עסקי, הריצו את המודל וגלו כיצד משתנה אחד יכול להכריע החלטה.
@@ -165,10 +167,8 @@ export default function SimulationLab() {
             disabled={running}
             aria-busy={running}
             className={cn(
-              "inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-lg font-semibold text-white shadow-lg transition-all",
-              running
-                ? "cursor-wait bg-brand-400"
-                : "bg-brand-600 shadow-brand-600/25 hover:bg-brand-700 hover:shadow-xl",
+              "inline-flex items-center gap-2 rounded-md px-7 py-3.5 text-lg font-semibold text-white transition-colors",
+              running ? "cursor-wait bg-ink-soft" : "bg-ink hover:bg-ink-soft",
             )}
           >
             {running ? (
@@ -226,10 +226,10 @@ export default function SimulationLab() {
                 disabled={correcting}
                 aria-busy={correcting}
                 className={cn(
-                  "inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-lg font-semibold text-white shadow-lg transition-all",
+                  "inline-flex items-center gap-2 rounded-md px-7 py-3.5 text-lg font-semibold text-white transition-colors",
                   correcting
-                    ? "cursor-wait bg-emerald-400"
-                    : "bg-emerald-600 shadow-emerald-600/25 hover:bg-emerald-700 hover:shadow-xl",
+                    ? "cursor-wait bg-emerald-500"
+                    : "bg-emerald-600 hover:bg-emerald-700",
                 )}
               >
                 {correcting ? (

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Heebo } from "next/font/google";
+import { Heebo, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
 const heebo = Heebo({
@@ -7,6 +7,13 @@ const heebo = Heebo({
   variable: "--font-heebo",
   display: "swap",
   weight: ["400", "500", "600", "700", "800"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+  weight: ["500", "600"],
 });
 
 const appName = process.env.NEXT_PUBLIC_APP_NAME ?? "AI Decision Lab";
@@ -44,7 +51,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="he" dir="rtl" className={heebo.variable}>
+    <html
+      lang="he"
+      dir="rtl"
+      className={`${heebo.variable} ${jetbrainsMono.variable}`}
+    >
       <body className="font-sans">{children}</body>
     </html>
   );
