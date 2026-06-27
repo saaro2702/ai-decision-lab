@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import ScenarioSelector from "./ScenarioSelector";
 import ProfileCard from "./ProfileCard";
 import ResultCard from "./ResultCard";
+import VerdictSummary from "./VerdictSummary";
 import BiasAlert from "./BiasAlert";
 import BeforeAfterComparison from "./BeforeAfterComparison";
 import LabStats from "./LabStats";
@@ -146,8 +147,8 @@ export default function SimulationLab() {
             שני פרופילים כמעט זהים
           </h3>
           <p className="mt-1 text-sm text-slate-500">
-            שימו לב שרוב הנתונים זהים. ההבדל המרכזי הוא במשתנה אחד (מסומן ב-
-            <span className="font-semibold text-amber-600">Proxy</span>).
+            ההבדל היחיד בין הפרופילים הוא במשתנה המסומן{" "}
+            <span className="font-semibold text-amber-600">Proxy</span> (בצהוב).
           </p>
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -196,6 +197,16 @@ export default function SimulationLab() {
               תוצאת המודל הראשוני
             </h3>
           </div>
+
+          {/* סיכום במבט אחד — הרגע המכריע */}
+          <VerdictSummary result={result} scenario={scenario} />
+
+          <BiasAlert bias={result.bias} proxyName={scenario.proxyName} />
+
+          {/* פירוק מלא של הניקוד לכל פרופיל */}
+          <p className="text-sm font-medium text-slate-500">
+            פירוק הניקוד — כך הורכבה כל החלטה:
+          </p>
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <ResultCard
               result={result.biased.profileA}
@@ -206,8 +217,6 @@ export default function SimulationLab() {
               threshold={scenario.decisionThreshold}
             />
           </div>
-
-          <BiasAlert bias={result.bias} proxyName={scenario.proxyName} />
 
           {/* כפתור מודל מתוקן */}
           {!showCorrected && (
@@ -266,9 +275,8 @@ export default function SimulationLab() {
           </div>
 
           <p className="rounded-2xl bg-slate-50 p-4 text-sm leading-relaxed text-slate-600">
-            במודל המתוקן הפחתנו את המשקל של המשתנה הבעייתי והגדלנו את החשיבות של
-            משתנים ענייניים יותר. התוצאה מדגימה כיצד שקיפות ובקרה יכולות לצמצם
-            סיכון להחלטות לא הוגנות.
+            במודל המתוקן הפחתנו את משקל המשתנה הבעייתי. בהחלטות עסקיות רגישות, צעד
+            כזה משולב בדרך כלל גם עם בקרה אנושית ובחינה תקופתית של המשקלים.
           </p>
 
           <BeforeAfterComparison result={result} />

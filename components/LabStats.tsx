@@ -8,10 +8,13 @@ type Props = {
   refreshKey: number;
 };
 
-/** מציג סטטיסטיקות מצטברות מבסיס הנתונים (Neon) */
+/**
+ * מציג סטטיסטיקות מצטברות מבסיס הנתונים (Neon).
+ * מוצג רק כאשר בסיס הנתונים מחובר — במצב דמו הרכיב אינו מוצג כלל,
+ * כדי לא להציג מידע תפעולי למשתמש.
+ */
 export default function LabStats({ refreshKey }: Props) {
   const [stats, setStats] = useState<LabStatsType | null>(null);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let active = true;
@@ -20,17 +23,17 @@ export default function LabStats({ refreshKey }: Props) {
       .then((data) => {
         if (active && data) setStats(data as LabStatsType);
       })
-      .catch(() => {})
-      .finally(() => {
-        if (active) setLoading(false);
-      });
+      .catch(() => {});
     return () => {
       active = false;
     };
   }, [refreshKey]);
 
+  // אין פאנל ללא חיבור פעיל לבסיס הנתונים.
+  if (!stats || !stats.dbConnected) return null;
+
   const biasRate =
-    stats && stats.totalRuns > 0
+    stats.totalRuns > 0
       ? Math.round((stats.biasDetectedRuns / stats.totalRuns) * 100)
       : 0;
 
@@ -40,41 +43,17 @@ export default function LabStats({ refreshKey }: Props) {
         <h3 className="text-sm font-semibold text-slate-600">
           סטטיסטיקת המעבדה
         </h3>
-        <span
-          className={
-            "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium " +
-            (stats?.dbConnected
-              ? "bg-emerald-50 text-emerald-700"
-              : "bg-slate-100 text-slate-500")
-          }
-        >
-          <span
-            aria-hidden
-            className={
-              "h-1.5 w-1.5 rounded-full " +
-              (stats?.dbConnected ? "bg-emerald-500" : "bg-slate-400")
-            }
-          />
-          {stats?.dbConnected ? "Neon מחובר" : "מצב דמו"}
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
+          <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          מחובר
         </span>
       </div>
 
-      {stats?.dbConnected ? (
-        <dl className="mt-3 grid grid-cols-3 gap-3">
-          <Stat label="הרצות סך הכל" value={loading ? "…" : stats.totalRuns} />
-          <Stat
-            label="זוהתה הטיה"
-            value={loading ? "…" : stats.biasDetectedRuns}
-          />
-          <Stat label="אחוז הטיה" value={loading ? "…" : `${biasRate}%`} />
-        </dl>
-      ) : (
-        <p className="mt-2 text-xs leading-relaxed text-slate-500">
-          בסיס הנתונים אינו מחובר כעת, לכן ההרצות אינן נשמרות. האפליקציה עובדת
-          במלואה — חברו <code className="text-slate-700">DATABASE_URL</code> כדי
-          לשמור הרצות אנונימיות ל-Neon.
-        </p>
-      )}
+      <dl className="mt-3 grid grid-cols-3 gap-3">
+        <Stat label="הרצות סך הכל" value={stats.totalRuns} />
+        <Stat label="זוהתה הטיה" value={stats.biasDetectedRuns} />
+        <Stat label="אחוז הטיה" value={`${biasRate}%`} />
+      </dl>
     </div>
   );
 }

@@ -49,7 +49,7 @@ export default function BeforeAfterComparison({ result }: Props) {
             <strong className="text-slate-700"> {bias.biasedGap} נק׳ </strong>
             ל-
             <strong className="text-slate-700"> {bias.correctedGap} נק׳</strong>.
-            זו ההדגמה המרכזית: שינוי משקלים ובקרה אנושית מצמצמים את ההטיה.
+            זו ההדגמה המרכזית: שינוי משקלים ושקיפות מצמצמים את ההטיה.
           </p>
         </div>
       </div>

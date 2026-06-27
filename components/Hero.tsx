@@ -14,7 +14,7 @@ export default function Hero() {
       <div className="mx-auto max-w-3xl px-6 pb-10 pt-16 text-center sm:pt-24">
         <span className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white/80 px-4 py-1.5 text-sm font-medium text-brand-700 shadow-sm backdrop-blur">
           <span className="h-2 w-2 animate-pulse-soft rounded-full bg-brand-500" />
-          מעבדת למידה אינטראקטיבית · הטיות אלגוריתמיות
+          מעבדת החלטות אינטראקטיבית · הטיות אלגוריתמיות
         </span>
 
         <h1 className="mt-6 text-balance text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl">

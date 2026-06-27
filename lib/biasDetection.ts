@@ -59,10 +59,7 @@ export function analyzeBias(
         proxyName,
         proxyPenaltyPoints,
         biasedGap,
-        correctedGap,
-        gapReductionPercent,
         differentDecisionInBiased,
-        decisionsAlignedAfterCorrection,
       })
     : `שני הפרופילים קיבלו החלטה דומה ופער הציונים נשאר קטן (${biasedGap} נקודות). בתרחיש זה המשתנה "${proxyName}" לא הכריע את ההחלטה.`;
 
@@ -83,20 +80,10 @@ function buildBiasExplanation(params: {
   proxyName: string;
   proxyPenaltyPoints: number;
   biasedGap: number;
-  correctedGap: number;
-  gapReductionPercent: number;
   differentDecisionInBiased: boolean;
-  decisionsAlignedAfterCorrection: boolean;
 }): string {
-  const {
-    proxyName,
-    proxyPenaltyPoints,
-    biasedGap,
-    correctedGap,
-    gapReductionPercent,
-    differentDecisionInBiased,
-    decisionsAlignedAfterCorrection,
-  } = params;
+  const { proxyName, proxyPenaltyPoints, biasedGap, differentDecisionInBiased } =
+    params;
 
   const parts: string[] = [];
 
@@ -114,16 +101,6 @@ function buildBiasExplanation(params: {
   } else {
     parts.push(
       `כתוצאה מכך נוצר פער של ${biasedGap} נקודות בין שני פרופילים כמעט זהים, שמקורו במשתנה הזה (${proxyPenaltyPoints} נקודות).`,
-    );
-  }
-
-  if (decisionsAlignedAfterCorrection) {
-    parts.push(
-      `במודל המתוקן הפחתנו את משקל המשתנה: הפער ירד ל-${correctedGap} נקודות (צמצום של ${gapReductionPercent}%) ושני הפרופילים קיבלו את אותה החלטה הוגנת.`,
-    );
-  } else {
-    parts.push(
-      `במודל המתוקן הפחתנו את משקל המשתנה והפער ירד ל-${correctedGap} נקודות (צמצום של ${gapReductionPercent}%).`,
     );
   }
 

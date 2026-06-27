@@ -50,9 +50,9 @@ export default function BiasAlert({ bias, proxyName }: Props) {
           </p>
 
           {detected && (
-            <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <dl className="mt-4 grid grid-cols-2 gap-3">
               <Metric
-                label="פער במודל המוטה"
+                label="פער הציונים"
                 value={`${bias.biasedGap} נק׳`}
                 tone="bad"
               />
@@ -60,11 +60,6 @@ export default function BiasAlert({ bias, proxyName }: Props) {
                 label={`השפעת ${proxyName}`}
                 value={`${bias.proxyPenaltyPoints} נק׳`}
                 tone="bad"
-              />
-              <Metric
-                label="פער לאחר תיקון"
-                value={`${bias.correctedGap} נק׳`}
-                tone="good"
               />
             </dl>
           )}

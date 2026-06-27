@@ -1,6 +1,8 @@
 import Hero from "@/components/Hero";
 import SimulationLab from "@/components/SimulationLab";
+import MethodSection from "@/components/MethodSection";
 import LearningSection from "@/components/LearningSection";
+import CourseConnection from "@/components/CourseConnection";
 import Disclaimer from "@/components/Disclaimer";
 
 export default function HomePage() {
@@ -10,7 +12,9 @@ export default function HomePage() {
 
       <main className="mx-auto max-w-5xl space-y-20 px-4 pb-24 sm:px-6">
         <SimulationLab />
+        <MethodSection />
         <LearningSection />
+        <CourseConnection />
         <Disclaimer />
       </main>
 
